@@ -1,35 +1,119 @@
-# Examen Spring Boot Advanced - Testing
-El objetivo de este examen es comprobar que se cuentan con las nociones básicas 
-de testing en Spring Boot, usando JUnit.
+# Spring Boot Advanced - Testing
+This project is a Java application based on Spring Boot that provides CRUD (Create, Read, Update, Delete) services for managing users. The service uses an in-memory list to store users, with functionalities to save, search, and delete users. Additionally, it includes exception handling for scenarios such as creating duplicate users and searching for non-existing users.
 
-## Contexto
+## Features
 
-Se ha creado una aplicación que crea, busca y elimina usuarios de una lista. 
-La aplicación cuenta con dos entidades (usuario y domicilio), dos excepciones de negocio 
-y un servicio donde se realizan las operaciones comentadas.
+- **Create user**: Allows saving a new user with a unique ID.
+- **Find users**: Allows fetching all saved users or searching by name or ID.
+- **Delete user**: Allows deleting a user by their ID.
+- **Exceptions**: The application throws custom exceptions (`UserAlreadyExistsException` and `UserNotFoundException`) for errors related to user existence.
 
-## Resolución
-Para resolver este ejercicio se ha de completar la clase _UserServicImplTest.java_ 
-situada en la ruta '_src/test/java/com/nter/evaluanter_'. Deberá contar con diversos 
-tests que consigan cubrir el código de la aplicación (la clase ExamenBloque8Application.java 
-no está incluida).
+## Requirements
 
-## Valoración
+To run the application, the following are required:
 
-Se considerará aprobado el examen siempre y cuando se cumplas los siguientes puntos: 
+- **Java 17** (or higher).
+- **Maven** to manage dependencies and build the project.
 
-- **Cobertura**: será necesaria una cobertura mínima del 80% del código.
-- **Buenas prácticas**: el examen pasará un análisis de calidad de Sonarqube. 
-No deberá contar con más de 7 issues en la clase _UserServicImplTest.java_.
-- **Etiquetas**: será necesario usar al menos dos etiquetas de JUnit.
+## Dependencies
 
-## Entrega
+This project uses the following main dependencies:
 
-Se subirá el archivo _UserServicImplTest.java_ a la tarea de Classroom en el tiempo establecido.
+- **Spring Boot**: A framework for building Java applications.
+- **Lombok**: A library to reduce repetitive code, especially in POJOs (Plain Old Java Objects).
+- **JUnit 5**: A framework for unit testing.
+- **Spring Boot Starter Test**: Testing support for Spring Boot applications.
 
-### Recomendaciones
+## Installation
 
-- El código usa la librería Lombok, por lo que es importante que habilites el uso del procesador
- de anotaciones de tu IDE.
-- Se recomienda el uso de @Builder ya que facilita las pruebas en los tests.
-- Es importante testear todas las clases y escenarios dentro del código.
+1. Clone this repository to your local machine:
+
+   ```bash
+   git clone https://gitlab.nfqsolutions.es/andres.liebana/andres.liebana-springboot-advanced-testing.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd examen-bloque-8
+   ```
+
+3. Build the project with Maven:
+
+   ```bash
+   mvn clean install
+   ```
+
+## Running the Application
+
+To start the application, use the following command:
+
+   ```bash
+     mvn spring-boot:run
+   ```
+
+This will start the Spring Boot server on the default port (`8080`).
+
+## Running Tests
+
+This project includes unit tests to verify the main functionalities of the user service.
+
+To run the tests, use the following command:
+
+```bash
+  mvn test
+```
+
+## Project Structure
+
+The basic project structure is as follows:
+
+```
+andres.liebana-springboot-advanced-testing/
+│
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/
+│   │           └── nter/
+│   │               └── evaluanter/
+│   │                   ├── UserServiceImpl.java
+│   │                   ├── UserEntity.java
+│   │                   ├── Address.java
+│   │                   ├── UserAlreadyExistsException.java
+│   │                   └── UserNotFoundException.java
+│   ├── test/
+│   │   └── java/
+│   │       └── com/
+│   │           └── nter/
+│   │               └── evaluanter/
+│   │                   └── UserServiceImplTest.java
+│
+├── pom.xml
+└── README.md
+```
+
+## Exceptions
+
+- **UserAlreadyExistsException**: Thrown when trying to create a user with an already existing name.
+- **UserNotFoundException**: Thrown when a user with the provided ID cannot be found.
+
+## Tests
+
+Tests are defined in `UserServiceImplTest.java` and cover the following scenarios:
+
+- Successfully saving a user.
+- Attempting to save a user that already exists (should throw `UserAlreadyExistsException`).
+- Finding all users.
+- Finding a user by name.
+- Finding a user by ID (and throwing `UserNotFoundException` when not found).
+- Deleting a user by ID (and throwing `UserNotFoundException` when not found).
+
+## Considerations
+
+Some lines and methods are intentionally excluded from test coverage, mainly those related to `UserEntity` and `Address` classes. These classes are simple data holders and rely on Lombok annotations (`@Getter`, `@Setter`, `@Builder`, etc.) to generate boilerplate code like getters, setters, and constructors.
+
+Since this code is auto-generated and contains **no business logic**, writing unit tests for these methods would not add value and would only artificially inflate the coverage percentage. The focus of testing is on the service layer (`UserServiceImpl`), where real logic and business rules are implemented and validated through a complete set of tests.
+
+In summary: getters and setters are not tested because they are auto-generated and contain no custom logic, so there's no meaningful value in testing them.
+
